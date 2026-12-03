@@ -53,6 +53,14 @@ lo que me entrego: me entrego un permiso propio ("EsEncargadoOLectura"), los ser
 
 lo que acepte o cambie: acepte los ViewSets porque dejan el codigo bastante corto para los resultados que me dio con otros prompts. al final probe en el navegador la paginacion de 20 productos y la busqueda por nombre.
 
+
+7. Crear los endpoints de pedidos con descuento de stock y cambio de estado
+
+lo que le pedi a la ia: le pedi armar la ruta de "/api/pedidos/" para que los clientes puedan hacer pedidos con varios productos, que se descuente el stock automaticamente y que el encargado o cliente pueda cambiar el estado de estos (el cliente solo tiene permitido alterar el valor total de stock, haciendo que disminuya cuando lo agrega).
+
+lo que me entrego: el "pedidoSerializer" con "transaction.atomic()" para validar stock y calcular el total, y el "pedidoViewSet" que filtra los pedidos por usuario y maneja los cambios de estado y sus cancelaciones.
+
+lo que acepte o cambie: acepte la logica y probe con "cliente1", al crear un pedido de 2 productos se calculara el total del valor y bajara automaticamente el stock dentro de productos.
 -----------------------------------------------
 
 
@@ -92,3 +100,12 @@ que paso: al usar "ModelViewSet" normal junto con 'models.PROTECT', intentar bor
 como me di cuenta: Revisando los requisitos funcionales lei que exigen bloquear el borrado devolviendo un codigo "409 conflict" con un mensaje claro.
 
 como lo arregle: le pedi a la ia que lo cambiara para que el codigo quede acorde a los requisitos exigidos, con lo cual corrigio los errores y quedo bien.
+
+
+Error 5: Crear pedidos sin transaccion atomica ni devolucion de stock al cancelar
+
+que paso: al armar la creacion de los pedidos que contienen varios productos, guardar el pedido antes de validar todos los items puede dejar pedidos a medio armar o desconectar stock si el segundo producto llegara a fallar. ademas faltaba devolver el stock cuando un pedido se cancela.
+
+como me di cuenta: me puse a pensar en que pasaria si un cliente pide 2 cosas o mas y la segunda no tiene stock, o si cancela un pedido recien hecho.
+
+como lo arregle: le pedi a la ia que en la creacion de los pedidos revierta todo si es que llegara a faltar stock en algun articulo y le pedi que agregara la suma del stock de vuelta cuando un pedido pasa a estado de "cancelado".
