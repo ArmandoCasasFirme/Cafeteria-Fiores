@@ -17,6 +17,15 @@ lo que me entrego: me cambio por completo el codigo de settings.py, el .env y .e
 
 lo que acepte o cambie: deje la configuracion igual a como me la paso la ia, revise con git status que el .env no se subiera a github y probe que "python manage.py check" ya no me tiraba errores.
 
+
+3. Crear las tablas de la base de datos en models.py
+
+lo que le pedi a la ia: le pedi los modelos de categoria, producto, pedido y detalle pedido.
+
+lo que me entrego: me entrego el codigo con las 4 tablas (categoria, producto, pedido y detallePedido) dentro de models.py
+
+lo que acepte o cambie: cambie los .CASCADE por .PROTECT para que no se borraran los productos ni pedidos por error y luego poder devolver el error 409.
+
 -----------------------------------------------
 
 
@@ -29,3 +38,12 @@ que paso: la IA me dijo que corriera el comando de "python manage.py runserver" 
 como me di cuenta: al intentar prender el servidor me comenzaron a salir textos en rojo diciendo que tenia 18 migraciones sin aplicar.
 
 como lo arregle: pare el servidor con CTRL+C, hice las migraciones con "python manage.py migrate" y nuevamente intente prender el servidor, esta vez sin textos rojos y corrio normal.
+
+
+Error 2: usar "CASCADE" en lugar de "PROTECT" en los modelos
+
+que paso: en la primera idea de modelos que me entrego la ia, esta uso "on_delete=models.CASCADE" en todas las relaciones, con esto se borrarian los detalles de los pedidos si alguien elimina una categoria o un producto.
+
+como me di cuenta: al revisar la pauta vi que se pedia que se impidiera el borrar una categoria con productos o productos que esten siendo usados en pedidos y que responda con 409.
+
+como lo arregle: cambie los CASCADE por PROTECT en producto.categoria y dentro de detallePedido.producto antes de hacer las migraciones.
