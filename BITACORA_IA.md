@@ -26,6 +26,15 @@ lo que me entrego: me entrego el codigo con las 4 tablas (categoria, producto, p
 
 lo que acepte o cambie: cambie los .CASCADE por .PROTECT para que no se borraran los productos ni pedidos por error y luego poder devolver el error 409.
 
+
+4. Cargar datos de prueba con un comando propio
+
+lo que le pedi a la ia: le pedi una forma simple de cargar los datos iniciales (1 encargado, 2 clientes, 4 categorias y 20 productos).
+
+lo que me entrego: me entrego un comando de django dentro de "management/commands/" que usa "get_or_create" para que los datos no se repitan si se corre 2 veces lo mismo.
+
+lo que acepte o cambie: acepte el comando y me asgure de que las claves de los usuarios se guardaran encriptadas con "set_password".
+
 -----------------------------------------------
 
 
@@ -47,3 +56,12 @@ que paso: en la primera idea de modelos que me entrego la ia, esta uso "on_delet
 como me di cuenta: al revisar la pauta vi que se pedia que se impidiera el borrar una categoria con productos o productos que esten siendo usados en pedidos y que responda con 409.
 
 como lo arregle: cambie los CASCADE por PROTECT en producto.categoria y dentro de detallePedido.producto antes de hacer las migraciones.
+
+
+Error 3: ruta mal escrita en "auth_password_validators" dentro de settings.py
+
+que paso: la ia escribio "django.contrib.auth.validation" en vez de escribir "django.contrib.auth.password_validation" dentro de settings.py.
+
+como me di cuenta: al usar "python manage.py cargar_datos" para crear los usuariios de prueba, la terminal devolvio "moduleNotFoundError: no module named "django.contrib.auth.validation".
+
+como lo arregle: corregi las 4 lineas correspondientes dentro de settings.py a "password_validation", probe nuevamente que cargar_datos.py guardara la clave del primer usuario que quedo a medias en mitad de la primera prueba y volvi a correr el comando esta vez sin errores.
