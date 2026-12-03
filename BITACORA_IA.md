@@ -35,6 +35,15 @@ lo que me entrego: me entrego un comando de django dentro de "management/command
 
 lo que acepte o cambie: acepte el comando y me asgure de que las claves de los usuarios se guardaran encriptadas con "set_password".
 
+
+5. Armar el login con JWT, registro y perfil
+
+lo que le pedi a la ia: le pedi hacer de manera simple las rutas de autenticacion con JWT para iniciar sesion, refrescar el toke, registrar clientes y ver el perfil.
+
+lo que me entrego: los serializers ("UsuarioSerializer" y "RegistroSerializer"), dos vistas simples con "@api_view" y las rutas de "cafeteria/urls.py" conectada con "config/urls.py".
+
+lo que acepte o cambie: use el codigo que me dio la ia porque es facil de entender y probe directamente en el navegador que "/api/auth/me/" tirara 401 sin token y que "/api/auth/login/" devolviera los tokens de access y refresh.
+
 -----------------------------------------------
 
 
