@@ -61,6 +61,15 @@ lo que le pedi a la ia: le pedi armar la ruta de "/api/pedidos/" para que los cl
 lo que me entrego: el "pedidoSerializer" con "transaction.atomic()" para validar stock y calcular el total, y el "pedidoViewSet" que filtra los pedidos por usuario y maneja los cambios de estado y sus cancelaciones.
 
 lo que acepte o cambie: acepte la logica y probe con "cliente1", al crear un pedido de 2 productos se calculara el total del valor y bajara automaticamente el stock dentro de productos.
+
+
+8. Crear el frontend en react con vite y conectar axios con JWT
+
+lo que le pedi a la ia: le pedi armar la carpeta que corresponde al frontend con ese nombre separa del backend usando react con vite, instalar axios y react router, y tambien dejar listo el archivo que manda el toke JWT.
+
+lo que me entrego: me dio los comandos para crear el proyecto con vite, los archivos ".env" y ".env.example", y el cliente "src/api/axios.js" con interceptores para mandar el token  renovarlo si es que se vence.
+
+lo que acepte o cambie: tuve que corregir el uso de process.env por "import.meta.env.VITE_API_URL" porque vite usa esa sintaxis (se lo consulte a la ia). probe a prender el servidor en el puerto por defecto "5173" y cargo bien.
 -----------------------------------------------
 
 
@@ -109,3 +118,12 @@ que paso: al armar la creacion de los pedidos que contienen varios productos, gu
 como me di cuenta: me puse a pensar en que pasaria si un cliente pide 2 cosas o mas y la segunda no tiene stock, o si cancela un pedido recien hecho.
 
 como lo arregle: le pedi a la ia que en la creacion de los pedidos revierta todo si es que llegara a faltar stock en algun articulo y le pedi que agregara la suma del stock de vuelta cuando un pedido pasa a estado de "cancelado".
+
+
+Error 6: usar process.env.REACT_APP_API_URL en lugar de usar import.meta.env en Vite
+
+que paso: al configurar la url de la api en react, la ia uso "process.env.REACT_APP_API_URL" que corresponde a Create react app en vez de la forma de Vite.
+
+como me di cuenta: al abrir la pagina en el navegador esta se quedaba en blanco y la consola del navegador tiraba el mensaje a modo de error "ReferenceError: process is not defined".
+
+como lo arregle: le pedi a la misma ia que lo analise bien y lo corrija, de modo que cambio el nombre de la variable en el .env por "VITE_API_URL".
