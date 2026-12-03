@@ -44,6 +44,15 @@ lo que me entrego: los serializers ("UsuarioSerializer" y "RegistroSerializer"),
 
 lo que acepte o cambie: use el codigo que me dio la ia porque es facil de entender y probe directamente en el navegador que "/api/auth/me/" tirara 401 sin token y que "/api/auth/login/" devolviera los tokens de access y refresh.
 
+
+6. Crear el catalogo publico y el CRUD de categorias y productos
+
+lo que le pedi a la ia: le pedi armar los endpoints de categorias y productos con filtros simples, por paginacion y permisos para que solo el encargado pueda crear, editar y borrar cosas del catalogo.
+
+lo que me entrego: me entrego un permiso propio ("EsEncargadoOLectura"), los serializers con validaciones de precio y stock, dos "ModelViewSet" con filtros por categoria/disponible/busqueda y las rutas con "DefaultRouter".
+
+lo que acepte o cambie: acepte los ViewSets porque dejan el codigo bastante corto para los resultados que me dio con otros prompts. al final probe en el navegador la paginacion de 20 productos y la busqueda por nombre.
+
 -----------------------------------------------
 
 
@@ -74,3 +83,12 @@ que paso: la ia escribio "django.contrib.auth.validation" en vez de escribir "dj
 como me di cuenta: al usar "python manage.py cargar_datos" para crear los usuariios de prueba, la terminal devolvio "moduleNotFoundError: no module named "django.contrib.auth.validation".
 
 como lo arregle: corregi las 4 lineas correspondientes dentro de settings.py a "password_validation", probe nuevamente que cargar_datos.py guardara la clave del primer usuario que quedo a medias en mitad de la primera prueba y volvi a correr el comando esta vez sin errores.
+
+
+Error 4: al borrar una categoria con productos la API tiraba error 500 en lugar de el error 409
+
+que paso: al usar "ModelViewSet" normal junto con 'models.PROTECT', intentar borrar una categoria que ya tiene productos lanza 'ProtectedError' y django responde un error 500 de servidor caido.
+
+como me di cuenta: Revisando los requisitos funcionales lei que exigen bloquear el borrado devolviendo un codigo "409 conflict" con un mensaje claro.
+
+como lo arregle: le pedi a la ia que lo cambiara para que el codigo quede acorde a los requisitos exigidos, con lo cual corrigio los errores y quedo bien.

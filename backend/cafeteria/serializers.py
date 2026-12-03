@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from rest_framework import serializers
+from .models import Categoria, Producto
 
 
 class UsuarioSerializer(serializers.ModelSerializer):
@@ -33,3 +34,32 @@ class RegistroSerializer(serializers.ModelSerializer):
         user.set_password(validated_data['password'])
         user.save()
         return user
+
+
+class CategoriaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Categoria
+        fields = ['id', 'nombre', 'descripcion']
+
+
+class ProductoSerializer(serializers.ModelSerializer):
+    # Muestra el nombre de la categoría en el JSON para no tener que buscarlo en React
+    categoria_nombre = serializers.CharField(source='categoria.nombre', read_only=True)
+
+    class Meta:
+        model = Producto
+        fields = [
+            'id', 'codigo', 'nombre', 'descripcion',
+            'precio', 'stock', 'disponible',
+            'categoria', 'categoria_nombre',
+        ]
+
+    def validate_precio(self, value):
+        if value <= 0:
+            raise serializers.ValidationError('El precio debe ser mayor a 0.')
+        return value
+
+    def validate_stock(self, value):
+        if value < 0:
+            raise serializers.ValidationError('El stock no puede ser negativo.')
+        return value
