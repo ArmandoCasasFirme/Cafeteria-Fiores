@@ -97,6 +97,15 @@ lo que le pedi a la ia: le pedi armar la pantalla principal del apartado de los 
 lo que me entrego: el componente de pedidos con proteccion de ruta mediante "navigate", filtro por estado, paginacion y botones dinamicos segun el rol del usuario logueado.
 
 lo que acepte o cambie: asegure que los valores enviados coincidan exactamente con las opciones de django (en preparacion, listo, entregado, cancelado) y actualice la tarjeta en memoria sin recargar toda la pagina.
+
+
+12. Crear el panel de administracion de carta para el encargado
+
+lo que le pedi a la ia: le pedi armar la pantalla principal que vera el admin para editar datos, de manera que solo el encargado pueda crear, editar, eliminar productos y categorias.
+
+lo que me entrego: el componente de adminCarta.jsx con pestañas para productos y categorias, formularios de creacion/edicion, tablas y manejo de errores.
+
+lo que acepte o cambie: agregue una funcion para leer tanto "detalles" (cuando django responde "409 conflict" por registros protegidos) como los errores por campo del serializer. probe editando productos y validando el bloqueo que se hace con 409 al tratar de borrar categorias que aun mantienen stock o que aun estan en uso.
 -----------------------------------------------
 
 

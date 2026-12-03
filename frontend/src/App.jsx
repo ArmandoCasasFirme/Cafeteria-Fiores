@@ -1,10 +1,11 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/authcontext';
 import Navbar from './components/Navbar';
-import Catalogo from './pages/Catalogo';
-import Login from './pages/Login';
+import Catalogo from './pages/catalogo';
+import Login from './pages/login';
 import Registro from './pages/registro';
 import Pedidos from './pages/pedidos';
+import AdminCarta from './pages/adminCarta';
 
 function App() {
   return (
@@ -17,10 +18,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/registro" element={<Registro />} />
             <Route path="/pedidos" element={<Pedidos />} />
-            <Route
-              path="/admin-carta"
-              element={<h2>Administración de Carta (próximo paso)</h2>}
-            />
+            <Route path="/admin-carta" element={<AdminCarta />} />
           </Routes>
         </main>
       </BrowserRouter>
