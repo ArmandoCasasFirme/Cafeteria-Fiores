@@ -70,6 +70,15 @@ lo que le pedi a la ia: le pedi armar la carpeta que corresponde al frontend con
 lo que me entrego: me dio los comandos para crear el proyecto con vite, los archivos ".env" y ".env.example", y el cliente "src/api/axios.js" con interceptores para mandar el token  renovarlo si es que se vence.
 
 lo que acepte o cambie: tuve que corregir el uso de process.env por "import.meta.env.VITE_API_URL" porque vite usa esa sintaxis (se lo consulte a la ia). probe a prender el servidor en el puerto por defecto "5173" y cargo bien.
+
+
+9. Armar el contexto de autenticacion, barra de navegacion, login y registro en react
+
+lo que le pedi a la ia: le pedi crear de forma simple y de modo que hasta un principiante lo pueda entender, que la sesion sea global en react "authcontext", una barra superior que cambie segun el rol, y las pantallas de login y registro directamente conectadas a django.
+
+lo que me entrego: authcontext.jsx con localStorage, los formularios "login.jsx" y "registro.jsx", las rutas y estilos base en "index.css".
+
+lo que acepte o cambie: corregi un poco el flujo de login para que despues de obtener los tokens, llamen a "/api/auth/me/" y asi cargue el rol entre encargado y cliente. probe ambos roles y el registro dentro del navegador y todo funciona.
 -----------------------------------------------
 
 
