@@ -88,6 +88,15 @@ lo que le pedi a la ia: le pedi armar la vista principal de la carta en React co
 lo que me entrego: el componente "catalogo.jsx" conectado a categorias, productos y pedidos, junto con estilos CSS grid.
 
 lo que acepte o cambie: tuve que ajustar un poco la lectura de productos para usar "res.data.results" en lugar de "res.data" por la paginacion de django. probe a filtrar, cambiar de pagina y confirmar un pedido con la cuenta de "cliente1" y funciona.
+
+
+11. Crear la vista de Mis pedidos (cliente) y gestion de los pedidos (encargado)
+
+lo que le pedi a la ia: le pedi armar la pantalla principal del apartado de los pedidos, para que los clientes puedan ver sus pedidos y puedan cancelar los que esten pendientes, y el encargado vea todos los pedidos y pueda cambiar sus estados en caso de que estos no hayan sido cancelados.
+
+lo que me entrego: el componente de pedidos con proteccion de ruta mediante "navigate", filtro por estado, paginacion y botones dinamicos segun el rol del usuario logueado.
+
+lo que acepte o cambie: asegure que los valores enviados coincidan exactamente con las opciones de django (en preparacion, listo, entregado, cancelado) y actualice la tarjeta en memoria sin recargar toda la pagina.
 -----------------------------------------------
 
 
