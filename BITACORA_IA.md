@@ -79,6 +79,15 @@ lo que le pedi a la ia: le pedi crear de forma simple y de modo que hasta un pri
 lo que me entrego: authcontext.jsx con localStorage, los formularios "login.jsx" y "registro.jsx", las rutas y estilos base en "index.css".
 
 lo que acepte o cambie: corregi un poco el flujo de login para que despues de obtener los tokens, llamen a "/api/auth/me/" y asi cargue el rol entre encargado y cliente. probe ambos roles y el registro dentro del navegador y todo funciona.
+
+
+10. Crear la carta publica con filtros, paginacion y carrito de pedidos
+
+lo que le pedi a la ia: le pedi armar la vista principal de la carta en React con busqueda, filtro por categoria, paginacion y un carrito lateral para confirmar pedidos.
+
+lo que me entrego: el componente "catalogo.jsx" conectado a categorias, productos y pedidos, junto con estilos CSS grid.
+
+lo que acepte o cambie: tuve que ajustar un poco la lectura de productos para usar "res.data.results" en lugar de "res.data" por la paginacion de django. probe a filtrar, cambiar de pagina y confirmar un pedido con la cuenta de "cliente1" y funciona.
 -----------------------------------------------
 
 
