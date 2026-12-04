@@ -79,10 +79,19 @@ export default function AdminCarta() {
     }
   }, [usuario, pagina]);
 
-  // Solo el encargado puede entrar aquí
-  if (!usuario || usuario.rol !== 'encargado') {
-    return <Navigate to="/" replace />;
-  }
+if (!usuario) {
+  return <Navigate to="/login" replace />;
+}
+if (usuario.rol !== 'encargado') {
+  return (
+    <div className="caja-formulario">
+      <h2>Acceso denegado</h2>
+      <p className="alerta-error">
+        No tienes permisos para ver esta sección. Solo el encargado puede administrar la carta.
+      </p>
+    </div>
+  );
+}
 
   // --- CRUD PRODUCTOS ---
   const limpiarFormProducto = () => {
