@@ -12,6 +12,7 @@ Aplicación web para administrar el catálogo y los pedidos de una cafetería. E
 | Rol | Usuario | Contraseña |
 |---|---|---|
 | Encargado | `encargado` | `fiores123` |
+| Barista | `barista` | `barista123` |
 | Cliente | `cliente1` | `cliente123` |
 | Cliente | `cliente2` | `cliente123` |
 

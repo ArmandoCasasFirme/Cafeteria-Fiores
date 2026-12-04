@@ -1,20 +1,25 @@
 from django.core.management.base import BaseCommand
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Group, User
 from cafeteria.models import Categoria, Producto
+from cafeteria.permissions import BARISTA_GROUP_NAME
 
 
 class Command(BaseCommand):
     help = 'Carga usuarios, categorias y productos iniciales para Cafeteria Fiores'
 
     def handle(self, *args, **kwargs):
-        # 1. Crear usuarios de prueba (1 encargado y 2 clientes)
+        # 1. Crear usuarios de prueba
         usuarios_data = [
-            ('encargado', 'encargado@fiores.cl', 'Camila', 'Rojas', 'fiores123', True),
-            ('cliente1', 'cliente1@fiores.cl', 'Diego', 'Soto', 'cliente123', False),
-            ('cliente2', 'cliente2@fiores.cl', 'Valentina', 'Mora', 'cliente123', False),
+            ('encargado', 'encargado@fiores.cl', 'Camila', 'Rojas', 'fiores123', 'encargado'),
+            ('cliente1', 'cliente1@fiores.cl', 'Diego', 'Soto', 'cliente123', 'cliente'),
+            ('cliente2', 'cliente2@fiores.cl', 'Valentina', 'Mora', 'cliente123', 'cliente'),
+            ('barista', 'barista@fiores.cl', 'Martina', 'Lagos', 'barista123', BARISTA_GROUP_NAME),
         ]
 
-        for username, email, nombre, apellido, clave, es_encargado in usuarios_data:
+        grupo_barista, _ = Group.objects.get_or_create(name=BARISTA_GROUP_NAME)
+
+        for username, email, nombre, apellido, clave, rol in usuarios_data:
+            es_encargado = rol == 'encargado'
             user, creado = User.objects.get_or_create(
                 username=username,
                 defaults={
@@ -25,6 +30,12 @@ class Command(BaseCommand):
                     'is_superuser': es_encargado,
                 }
             )
+            if rol == BARISTA_GROUP_NAME:
+                user.is_staff = False
+                user.is_superuser = False
+                user.groups.add(grupo_barista)
+            else:
+                user.groups.remove(grupo_barista)
             # set_password encripta la clave para que funcione el login JWT
             user.set_password(clave)
             user.save()

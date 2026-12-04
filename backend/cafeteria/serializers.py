@@ -2,6 +2,7 @@ from django.contrib.auth.models import User
 from django.db import transaction
 from rest_framework import serializers
 from .models import Categoria, Producto, Pedido, DetallePedido
+from .permissions import obtener_rol_usuario
 
 
 class UsuarioSerializer(serializers.ModelSerializer):
@@ -12,7 +13,7 @@ class UsuarioSerializer(serializers.ModelSerializer):
         fields = ['id', 'username', 'email', 'first_name', 'last_name', 'rol']
 
     def get_rol(self, obj):
-        return 'encargado' if obj.is_staff else 'cliente'
+        return obtener_rol_usuario(obj)
 
 
 class RegistroSerializer(serializers.ModelSerializer):

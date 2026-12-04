@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
@@ -17,14 +17,10 @@ export default function Pedidos() {
   const [mensaje, setMensaje] = useState('');
   const [error, setError] = useState('');
 
-  // Si alguien intenta entrar a /pedidos sin iniciar sesión, lo mandamos a /login
-  if (!usuario) {
-    return <Navigate to="/login" replace />;
-  }
+  const puedeGestionarPedidos =
+    usuario?.rol === 'encargado' || usuario?.rol === 'barista';
 
-  const esEncargado = usuario.rol === 'encargado';
-
-  const cargarPedidos = async () => {
+  const cargarPedidos = useCallback(async () => {
     setCargando(true);
     setError('');
     try {
@@ -41,11 +37,18 @@ export default function Pedidos() {
     } finally {
       setCargando(false);
     }
-  };
+  }, [pagina, estadoFiltro]);
 
   useEffect(() => {
-    cargarPedidos();
-  }, [pagina, estadoFiltro]);
+    if (usuario) {
+      cargarPedidos();
+    }
+  }, [usuario, cargarPedidos]);
+
+  // Si alguien intenta entrar a /pedidos sin iniciar sesión, lo mandamos a /login
+  if (!usuario) {
+    return <Navigate to="/login" replace />;
+  }
 
   const cambiarEstado = async (pedidoId, nuevoEstado) => {
     if (
@@ -99,7 +102,7 @@ export default function Pedidos() {
     <div>
       <div className="encabezado-pedidos">
         <h2>
-          {esEncargado
+          {puedeGestionarPedidos
             ? `Gestión de Pedidos (${totalPedidos})`
             : `Mis Pedidos (${totalPedidos})`}
         </h2>
@@ -145,7 +148,7 @@ export default function Pedidos() {
                     Creado: {new Date(pedido.fecha_creacion).toLocaleString('es-CL')}
                     {' · '}
                     Retiro: <strong>{pedido.hora_retiro}</strong>
-                    {esEncargado && (
+                    {puedeGestionarPedidos && (
                       <>
                         {' · '}
                         Cliente: <strong>{pedido.cliente_username}</strong>
@@ -184,7 +187,7 @@ export default function Pedidos() {
 
                 <div className="pedido-acciones">
                   {/* Botones para el CLIENTE */}
-                  {!esEncargado && pedido.estado === 'Pendiente' && (
+                  {!puedeGestionarPedidos && pedido.estado === 'Pendiente' && (
                     <button
                       className="btn-peligro"
                       disabled={actualizandoId === pedido.id}
@@ -195,7 +198,7 @@ export default function Pedidos() {
                   )}
 
                   {/* Botones para el ENCARGADO */}
-                  {esEncargado &&
+                  {puedeGestionarPedidos &&
                     pedido.estado !== 'Entregado' &&
                     pedido.estado !== 'Cancelado' && (
                       <>

@@ -21,7 +21,9 @@ export default function Navbar() {
 
         {usuario && (
           <Link to="/pedidos">
-            {usuario.rol === 'encargado' ? 'Gestionar Pedidos' : 'Mis Pedidos'}
+            {['encargado', 'barista'].includes(usuario.rol)
+              ? 'Gestionar Pedidos'
+              : 'Mis Pedidos'}
           </Link>
         )}
 

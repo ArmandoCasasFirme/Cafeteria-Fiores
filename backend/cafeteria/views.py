@@ -5,7 +5,7 @@ from rest_framework.decorators import action, api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from .models import Categoria, Producto, Pedido
-from .permissions import EsEncargadoOLectura
+from .permissions import EsEncargadoOLectura, puede_gestionar_pedidos
 from .serializers import (
     CategoriaSerializer,
     PedidoSerializer,
@@ -91,8 +91,8 @@ class PedidoViewSet(viewsets.ModelViewSet):
         user = self.request.user
         queryset = Pedido.objects.select_related('cliente').prefetch_related('detalles__producto').all()
 
-        # El cliente solo ve sus propios pedidos; el encargado ve todos
-        if not user.is_staff:
+        # Los clientes ven sus pedidos; encargado y barista ven todos.
+        if not puede_gestionar_pedidos(user):
             queryset = queryset.filter(cliente=user)
 
         estado = self.request.query_params.get('estado')
@@ -121,7 +121,7 @@ class PedidoViewSet(viewsets.ModelViewSet):
             )
 
         # Un cliente solo puede cancelar su propio pedido si aún está Pendiente
-        if not request.user.is_staff:
+        if not puede_gestionar_pedidos(request.user):
             if nuevo_estado != 'Cancelado' or pedido.estado != 'Pendiente':
                 return Response(
                     {'detail': 'Solo puedes cancelar tu pedido mientras esté en estado Pendiente.'},
