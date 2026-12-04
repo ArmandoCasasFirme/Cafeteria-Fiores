@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { AuthProvider } from './context/authcontext';
+import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
-import Catalogo from './pages/catalogo';
-import Login from './pages/login';
-import Registro from './pages/registro';
-import Pedidos from './pages/pedidos';
-import AdminCarta from './pages/adminCarta';
+import Catalogo from './pages/Catalogo';
+import Login from './pages/Login';
+import Registro from './pages/Registro';
+import Pedidos from './pages/Pedidos';
+import AdminCarta from './pages/AdminCarta';
 
 function App() {
   return (

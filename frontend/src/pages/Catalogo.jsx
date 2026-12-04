@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
-import { useAuth } from '../context/authcontext';
+import { useAuth } from '../context/AuthContext';
 
 export default function Catalogo() {
   const { usuario } = useAuth();
