@@ -60,11 +60,6 @@ export default function Login() {
         ¿No tienes cuenta? <Link to="/registro">Regístrate aquí</Link>
       </p>
 
-      <div className="caja-demo">
-        <strong>Cuentas de prueba:</strong>
-        <p>Encargado: <code>encargado</code> / <code>fiores123</code></p>
-        <p>Cliente: <code>cliente1</code> / <code>cliente123</code></p>
-      </div>
     </div>
   );
 }
